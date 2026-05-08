@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Appunti – Sicurezza, GDPR ed Unione Europea</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #111827;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --danger: #f97373;
+      --success: #4ade80;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.9);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --transition-fast: 0.18s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 16px 48px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1120px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.98));
+      border-radius: 28px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: var(--shadow-soft);
+      padding: 24px 24px 32px;
+      backdrop-filter: blur(18px);
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 30% 20%, #38bdf8, #0ea5e9 40%, #0369a1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e0f2fe;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.45);
+    }
+
+    .title-block h1 {
+      font-size: 1.4rem;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-pill {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .title-block p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .meta span {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 16px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .tab {
+      flex: 1 1 120px;
+      min-width: 120px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast),
+        transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .tab span.icon {
+      font-size: 1rem;
+    }
+
+    .tab.active {
+      background: radial-gradient(circle at top left, #38bdf8, #0f172a 55%);
+      color: #e5f3ff;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .tab:not(.active):hover {
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.2fr);
+      gap: 18px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Main card */
+    .card {
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.9), #020617);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      padding: 18px 18px 20px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title-badge {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: var(--muted);
+    }
+
+    .section-intro {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 0.98rem;
+      margin: 14px 0 6px;
+      color: #e5e7eb;
+    }
+
+    h4 {
+      font-size: 0.9rem;
+      margin: 10px 0 4px;
+      color: #e5e7eb;
+    }
+
+    p {
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #d1d5db;
+      margin-bottom: 6px;
+    }
+
+    ul {
+      list-style: none;
+      margin: 4px 0 6px 0;
+      padding-left: 0;
+    }
+
+    ul li {
+      font-size: 0.84rem;
+      color: #d1d5db;
+      padding: 3px 0;
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    ul li::before {
+      content: "•";
+      color: var(--accent);
+      margin-top: 1px;
+      font-size: 0.9rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: #9ca3af;
+    }
+
+    .highlight {
+      background: rgba(56, 189, 248, 0.08);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 8px 10px;
+      margin: 8px 0 10px;
+      font-size: 0.82rem;
+      color: #dbeafe;
+    }
+
+    .quote {
+      border-left: 3px solid rgba(148, 163, 184, 0.7);
+      padding-left: 10px;
+      margin: 8px 0 10px;
+      font-size: 0.82rem;
+      color: #cbd5f5;
+      font-style: italic;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .side-card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      padding: 12px 14px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.9);
+    }
+
+    .side-title {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .side-title span.icon {
+      font-size: 1rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: #9ca3af;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px dashed rgba(55, 65, 81, 0.9);
+      color: #9ca3af;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--success);
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.18);
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 0.76rem;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    footer a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hidden sections */
+    .content-section {
+      display: none;
+    }
+
+    .content-section.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">S</div>
+        <div class="title-block">
+          <h1>
+            Appunti Sicurezza &amp; GDPR
+            <span class="title-pill">Study Hub</span>
+          </h1>
+          <p>Raccolta organizzata di normative su sicurezza, protezione dati e Unione Europea.</p>
+        </div>
+      </div>
+      <div class="meta">
+        <span>📚 GPOI · TPSI · Informatica · Inglese</span>
+        <span>🧠 Focus: Normative &amp; UE</span>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-target="gpoi">
+        <span class="icon">🦺</span>
+        <span>GPOI – Sicurezza</span>
+      </button>
+      <button class="tab" data-target="tpsi">
+        <span class="icon">📱</span>
+        <span>TPSI – GDPR nelle app</span>
+      </button>
+      <button class="tab" data-target="informatica">
+        <span class="icon">💾</span>
+        <span>Informatica – GDPR</span>
+      </button>
+      <button class="tab" data-target="inglese">
+        <span class="icon">🇪🇺</span>
+        <span>English – EU &amp; Brexit</span>
+      </button>
+    </nav>
+
+    <div class="layout">
+      <!-- MAIN CONTENT -->
+      <main class="card">
+        <div class="card-inner">
+          <!-- GPOI -->
+          <section id="gpoi" class="content-section active">
+            <div class="section-label">GPOI</div>
+            <div class="section-title">
+              Normativa su sicurezza e prevenzione infortuni
+              <span class="section-title-badge">Internazionale · UE · Italia</span>
+            </div>
+            <p class="section-intro">
+              Le normative internazionali non hanno valore immediatamente vincolante, ma costituiscono la base culturale,
+              tecnica e giuridica su cui si fondano le leggi europee e nazionali. Il sistema di prevenzione è multilivello:
+              convenzioni OIL, direttive europee e D.Lgs. 81/08.
+            </p>
+
+            <h3>1. Normativa internazionale – OIL</h3>
+            <p>
+              Le convenzioni OIL sono trattati che gli Stati possono ratificare. Quando ciò avviene, diventano obbligatorie.
+              Le più importanti per la sicurezza sono:
+            </p>
+            <ul>
+              <li>Convenzione n. 155 (1981): definisce i principi generali di una politica nazionale di sicurezza e salute.</li>
+              <li>Convenzione n. 187 (2006): promuove sistemi nazionali di prevenzione basati sul miglioramento continuo.</li>
+              <li>Convenzione n. 170 (1990): sicurezza nell’uso dei prodotti chimici.</li>
+              <li>Convenzione n. 161 (1985): istituzione dei servizi di salute sul lavoro.</li>
+            </ul>
+            <div class="pill-row">
+              <span class="pill">Responsabilità dello Stato</span>
+              <span class="pill">Obbligo del datore di lavoro</span>
+              <span class="pill">Diritto a condizioni sicure</span>
+              <span class="pill">Sistemi ispettivi</span>
+              <span class="pill">Formazione e informazione</span>
+            </div>
+
+            <h3>2. Normative europee</h3>
+            <p>
+              L’Unione Europea ha costruito un sistema normativo avanzato, basato su direttive che gli Stati membri devono
+              recepire. La norma fondamentale è la Direttiva quadro 89/391/CEE.
+            </p>
+
+            <h4>2.1 Direttiva quadro 89/391/CEE</h4>
+            <p class="highlight">
+              Introduce concetti rivoluzionari: valutazione dei rischi, gerarchia delle misure di prevenzione, coinvolgimento
+              dei lavoratori e miglioramento continuo.
+            </p>
+            <h4>a) Valutazione dei rischi</h4>
+            <p>
+              Il datore di lavoro deve analizzare tutti i rischi, anche quelli non ancora regolamentati (stress, ergonomia,
+              organizzazione del lavoro).
+            </p>
+            <h4>b) Gerarchia delle misure di prevenzione</h4>
+            <ul>
+              <li>Eliminare il rischio.</li>
+              <li>Sostituire ciò che è pericoloso.</li>
+              <li>Adottare misure collettive.</li>
+              <li>Usare i DPI solo come ultima risorsa.</li>
+            </ul>
+            <h4>c) Coinvolgimento dei lavoratori</h4>
+            <ul>
+              <li>I lavoratori devono essere informati, formati e consultati tramite rappresentanti.</li>
+            </ul>
+            <h4>d) Miglioramento continuo</h4>
+            <p>
+              La sicurezza non è un adempimento statico, ma un processo in evoluzione che richiede aggiornamento costante.
+            </p>
+
+            <h4>2.2 Direttive specifiche</h4>
+            <p>Approfondiscono rischi particolari:</p>
+            <ul>
+              <li>Agenti fisici: rumore (2003/10/CE), vibrazioni (2002/44/CE), radiazioni ottiche (2006/25/CE).</li>
+              <li>Agenti chimici e cancerogeni: 98/24/CE, 2004/37/CE.</li>
+              <li>Attrezzature e luoghi di lavoro: 2009/104/CE, 89/654/CEE.</li>
+              <li>Organizzazione del lavoro: videoterminali (90/270/CEE), movimentazione manuale dei carichi (90/269/CEE).</li>
+            </ul>
+
+            <h3>3. Normativa nazionale – D.Lgs. 81/2008</h3>
+            <p>
+              Il sistema italiano è regolato principalmente dal D.Lgs. 81/2008, che recepisce tutte le direttive europee e le
+              integra in un unico testo organico.
+            </p>
+            <h4>3.1 Struttura</h4>
+            <ul>
+              <li>13 Titoli (principi generali, luoghi di lavoro, attrezzature, agenti fisici, chimici, biologici, cantieri, ecc.).</li>
+              <li>51 Allegati con requisiti tecnici dettagliati.</li>
+              <li>Sistema sanzionatorio molto articolato.</li>
+            </ul>
+
+            <h4>3.2 Contenuti principali</h4>
+            <h4>a) Valutazione dei rischi (DVR)</h4>
+            <ul>
+              <li>Deve essere aggiornato periodicamente.</li>
+              <li>Includere tutti i rischi (stress, genere, età, differenze culturali).</li>
+              <li>Contenere un programma di miglioramento.</li>
+            </ul>
+
+            <h4>b) Figure della sicurezza</h4>
+            <ul>
+              <li>Datore di lavoro: responsabile della sicurezza.</li>
+              <li>RSPP: elabora le misure di prevenzione.</li>
+              <li>Medico competente: sorveglianza sanitaria.</li>
+              <li>RLS: rappresenta i lavoratori.</li>
+              <li>Preposti e dirigenti: vigilanza e organizzazione.</li>
+            </ul>
+
+            <h4>c) Formazione e sorveglianza sanitaria</h4>
+            <p>
+              La formazione è obbligatoria per lavoratori, preposti, dirigenti, addetti antincendio e primo soccorso, RSPP.
+              La sorveglianza sanitaria è obbligatoria in caso di esposizione ad agenti chimici, fisici, biologici, movimentazione
+              carichi e videoterminali oltre 20 ore settimanali.
+            </p>
+
+            <h4>d) Cantieri e sistema sanzionatorio</h4>
+            <ul>
+              <li>Cantieri: PSC, POS, figure CSP e CSE, gestione interferenze tra imprese.</li>
+              <li>Sanzioni: ammende, arresto per il datore di lavoro in caso di gravi violazioni, sospensione dell’attività.</li>
+            </ul>
+
+            <div class="quote">
+              «Le normative non servono solo a “fare rispettare le regole”, ma a costruire un sistema di prevenzione basato su
+              analisi dei rischi, formazione continua, controllo sanitario e miglioramento continuo.»
+            </div>
+          </section>
+
+          <!-- TPSI -->
+          <section id="tpsi" class="content-section">
+            <div class="section-label">TPSI</div>
+            <div class="section-title">
+              GDPR e privacy nelle applicazioni
+              <span class="section-title-badge">Mobile &amp; Web App</span>
+            </div>
+            <p class="section-intro">
+              Il GDPR (Regolamento Generale sulla Protezione dei Dati – Reg. UE 2016/679) è una legge europea che serve a
+              proteggere i dati personali delle persone. Questa normativa è obbligatoria anche per le app, sia mobile che web,
+              quando trattano i dati di utenti che si trovano nell’Unione Europea.
+            </p>
+
+            <h3>1. Cos’è la privacy GDPR per un’app</h3>
+            <p>
+              La privacy GDPR comprende tutte le regole e le tutele che un’app deve rispettare quando raccoglie, utilizza,
+              conserva o condivide i dati personali degli utenti. Per dato personale si intende qualsiasi informazione che
+              permette di identificare una persona (nome, email, IP, posizione, ID dispositivo, foto, dati sanitari).
+            </p>
+
+            <h3>2. Quando un’app deve rispettare il GDPR</h3>
+            <ul>
+              <li>È disponibile all’interno dell’Unione Europea.</li>
+              <li>Raccoglie dati di utenti che si trovano nell’UE.</li>
+            </ul>
+            <p class="highlight">
+              In caso di violazioni, le sanzioni possono essere molto elevate e arrivare fino a 20 milioni di euro oppure al 4%
+              del fatturato annuo dell’azienda.
+            </p>
+
+            <h3>3. Principali obblighi di un’app</h3>
+
+            <h4>1) Informativa sulla privacy</h4>
+            <p>
+              L’app deve informare l’utente in modo chiaro e comprensibile su quali dati vengono raccolti, per quale motivo, per
+              quanto tempo vengono conservati, con chi vengono condivisi e chi è il titolare del trattamento. L’informativa deve
+              essere facilmente accessibile (es. link nell’app o sugli store).
+            </p>
+
+            <h4>2) Consenso dell’utente</h4>
+            <ul>
+              <li>Deve essere libero, specifico, informato e revocabile in qualsiasi momento.</li>
+              <li>Non sono ammessi consensi automatici o nascosti.</li>
+              <li>È fondamentale per marketing, profilazione, geolocalizzazione o dati sensibili.</li>
+            </ul>
+
+            <h4>3) Minimizzazione dei dati</h4>
+            <p>
+              L’app deve raccogliere solo i dati davvero necessari al suo funzionamento. Ad esempio, è sbagliato chiedere la
+              posizione se non serve; è corretto richiedere solo l’email per il login, se sufficiente.
+            </p>
+
+            <h4>4) Diritti degli utenti</h4>
+            <ul>
+              <li>Accedere ai propri dati.</li>
+              <li>Modificarli.</li>
+              <li>Cancellarli (diritto all’oblio).</li>
+              <li>Scaricarli.</li>
+              <li>Opporsi al trattamento.</li>
+            </ul>
+
+            <h4>5) Sicurezza dei dati</h4>
+            <p>
+              I dati personali devono essere protetti tramite crittografia, accessi limitati, backup sicuri e sistemi di
+              protezione contro le violazioni. In caso di data breach, l’azienda deve avvisare le autorità competenti entro 72 ore.
+            </p>
+
+            <h4>6) Utilizzo di terze parti</h4>
+            <p>
+              Se l’app utilizza servizi di terze parti (Google Analytics, Firebase, Facebook SDK, servizi cloud), è obbligatorio
+              dichiararlo nella privacy policy. Per servizi di pubblicità e tracciamento è necessario un consenso specifico.
+            </p>
+          </section>
+
+          <!-- INFORMATICA -->
+          <section id="informatica" class="content-section">
+            <div class="section-label">INFORMATICA</div>
+            <div class="section-title">
+              GDPR – principi, diritti e sanzioni
+              <span class="section-title-badge">Reg. UE 2016/679</span>
+            </div>
+            <p class="section-intro">
+              Il GDPR è il Regolamento generale sulla protezione dei dati (UE) 2016/679, una normativa europea che rafforza e
+              armonizza la protezione dei dati personali dei cittadini dell'Unione Europea. È pienamente applicabile dal 25
+              maggio 2018 in tutti gli Stati membri.
+            </p>
+
+            <h3>1. Obiettivi principali</h3>
+            <p>
+              L'obiettivo principale del GDPR è garantire un elevato e uniforme standard di protezione dei dati personali in
+              tutto lo Spazio Economico Europeo (SEE), aumentando la certezza del diritto sia per le persone fisiche che per le
+              organizzazioni che trattano tali dati.
+            </p>
+
+            <h3>2. Principi fondamentali del trattamento</h3>
+            <ul>
+              <li>Liceità, correttezza e trasparenza.</li>
+              <li>Limitazione delle finalità.</li>
+              <li>Minimizzazione dei dati.</li>
+              <li>Esattezza e aggiornamento.</li>
+              <li>Limitazione della conservazione.</li>
+              <li>Integrità e riservatezza.</li>
+            </ul>
+
+            <h3>3. Diritti degli interessati</h3>
+            <ul>
+              <li>Diritto di accesso.</li>
+              <li>Diritto di rettifica.</li>
+              <li>Diritto alla cancellazione (diritto all'oblio).</li>
+              <li>Diritto di limitazione del trattamento.</li>
+              <li>Diritto alla portabilità dei dati.</li>
+              <li>Diritto di opposizione.</li>
+              <li>
+                Diritto di non essere sottoposto a decisioni basate unicamente sul trattamento automatizzato, inclusa la
+                profilazione.
+              </li>
+            </ul>
+
+            <h3>4. Applicazione e sanzioni</h3>
+            <p>
+              Il GDPR si applica a tutte le aziende e professionisti, con sede nell'UE o extra-UE, che trattano dati personali di
+              residenti europei. In caso di violazioni, le autorità di controllo nazionali possono infliggere pesanti sanzioni
+              amministrative pecuniarie, che possono raggiungere il 4% del volume d'affari globale annuo dell'azienda.
+            </p>
+            <div class="quote">
+              «Per consultare il testo ufficiale completo del regolamento, è possibile fare riferimento alla Gazzetta Ufficiale
+              dell'Unione Europea (EUR-Lex).»
+            </div>
+          </section>
+
+          <!-- INGLESE -->
+          <section id="inglese" class="content-section">
+            <div class="section-label">ENGLISH</div>
+            <div class="section-title">
+              European Union, Brexit &amp; Parliament
+              <span class="section-title-badge">CLIL · Civics in English</span>
+            </div>
+            <p class="section-intro">
+              The European Union is a political and economic organization made up of 27 European countries. Its main goals are
+              cooperation, peace, economic development, and free movement of people, goods, and services.
+            </p>
+
+            <h3>1. Brexit</h3>
+            <p>
+              Brexit is the withdrawal of the United Kingdom from the European Union. The referendum took place in 2016 and the
+              UK officially left the EU on 31 January 2020. As a result, free movement ended and new rules were introduced for
+              trade, travel, and citizens.
+            </p>
+
+            <h3>2. European Parliament</h3>
+            <p>
+              The European Parliament is one of the main institutions of the EU. It represents the people of Europe. Its members
+              are called MEPs (Members of the European Parliament) and they are elected every 5 years by EU citizens.
+            </p>
+            <ul>
+              <li>Makes and approves EU laws (with the Council of the EU).</li>
+              <li>Approves the EU budget.</li>
+              <li>Controls the work of the European Commission.</li>
+            </ul>
+            <p>
+              After Brexit, the United Kingdom no longer has representatives in the European Parliament, which means UK citizens
+              are no longer represented in this EU institution.
+            </p>
+          </section>
+        </div>
+      </main>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="side-card">
+          <div class="side-title">
+            <span class="icon">🧭</span>
+            Mappa rapida
+            <span class="badge">Overview</span>
+          </div>
+          <div class="tag-cloud">
+            <span class="tag">OIL Conventions</span>
+            <span class="tag">Direttiva 89/391/CEE</span>
+            <span class="tag">D.Lgs. 81/08</span>
+            <span class="tag">GDPR</span>
+            <span class="tag">App Privacy</span>
+            <span class="tag">EU · Brexit</span>
+          </div>
+          <div class="status-row">
+            <span>Stato appunti: completo</span>
+            <span class="status-dot"></span>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <div class="side-title">
+            <span class="icon">📌</span>
+            Punti chiave SICUREZZA
+          </div>
+          <ul>
+            <li>Valutazione dei rischi come base di ogni sistema di prevenzione.</li>
+            <li>Gerarchia delle misure: eliminare, sostituire, protezione collettiva, DPI.</li>
+            <li>D.Lgs. 81/08 come testo unico italiano sulla sicurezza.</li>
+          </ul>
+        </div>
+
+        <div class="side-card">
+          <div class="side-title">
+            <span class="icon">🔐</span>
+            Punti chiave GDPR
+          </div>
+          <ul>
+            <li>Principi: liceità, trasparenza, minimizzazione, integrità.</li>
+            <li>Diritti: accesso, rettifica, oblio, portabilità, opposizione.</li>
+            <li>Sanzioni fino al 4% del fatturato globale annuo.</li>
+          </ul>
+        </div>
+
+        <div class="side-card">
+          <div class="side-title">
+            <span class="icon">🌍</span>
+            EU &amp; Brexit – recap
+          </div>
+          <ul>
+            <li>EU: 27 paesi, obiettivi di pace e sviluppo economico.</li>
+            <li>Brexit: referendum 2016, uscita ufficiale 31/01/2020.</li>
+            <li>UK fuori dal Parlamento europeo e dalla libera circolazione.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const sections = document.querySelectorAll(".content-section");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-target");
+
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        sections.forEach((sec) => {
+          sec.classList.toggle("active", sec.id === target);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
